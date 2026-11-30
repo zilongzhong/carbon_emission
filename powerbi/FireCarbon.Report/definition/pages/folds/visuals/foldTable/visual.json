@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "foldTable",
   "position": {
-    "x": 440,
-    "y": 590,
-    "z": 10,
-    "width": 830,
-    "height": 120,
-    "tabOrder": 10
+    "x": 10,
+    "y": 10,
+    "z": 1,
+    "width": 1260,
+    "height": 700,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "tableEx",
@@ -118,7 +118,40 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Per fold: which fires were held out'"
+                  "Value": "'Error per fold, and which fires were held out (g C m-2)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

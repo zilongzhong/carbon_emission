@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cShown",
   "position": {
-    "x": 440,
-    "y": 310,
-    "z": 11,
-    "width": 200,
-    "height": 110,
-    "tabOrder": 11
+    "x": 930,
+    "y": 290,
+    "z": 8,
+    "width": 340,
+    "height": 100,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -41,7 +41,20 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -63,7 +76,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model shown in the charts'"
+                  "Value": "'Shown in the charts'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
                 }
               }
             }

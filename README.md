@@ -1,101 +1,53 @@
 # Carbon emission from boreal fires
 
-Predicts how much above-ground carbon burned at boreal fire plots
-(`ag_c_combusted`, g C m⁻²). The predictors are Landsat 8 bands, dNBR and
-fire-day weather. PostgreSQL checks and joins the data, FLAML (AutoML) trains
-and compares the models, and Power BI shows the results.
-
-## Data (not included)
-
-Put these two files in `data\`. The folder is git-ignored.
-
-| File | Contents |
-|---|---|
-| `AK_CA_Burned_Plot_Data_1983_2016.csv` | ABoVE field plots: carbon burned and fire weather ([Walker et al. 2020, ORNL DAAC](https://doi.org/10.3334/ORNLDAAC/1744)) |
-| `AGC_bands_dNBR_1415.csv` | Landsat 8 surface reflectance (SR_B2–SR_B7) and dNBR, sampled in Google Earth Engine at the plot locations (2014–2015 fires) |
-
-The files share no ID column. Each Landsat row is linked to the nearest field
-plot with the same burn year, within 30 m.
-
-## Setup
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-You also need PostgreSQL, with `psql` on the PATH, and:
-
-- a database `firecarbon`
-- a read-only login `bi_reader` (`CREATE ROLE bi_reader LOGIN PASSWORD '...';`)
-- connection settings in `PGHOST`, `PGDATABASE` and `PGUSER`, and the
-  password in `pgpass.conf`
+Predicts how much above-ground carbon burned (`ag_c_combusted`, g C m⁻²) at
+boreal fire plots, from Landsat 8 bands, dNBR and fire weather. PostgreSQL
+checks and joins the data, AutoML (FLAML) compares the models, and Power BI
+shows the results.
 
 ## Run
 
-**1. Database:** load, check, clean, join, and build the model table and report views.
-
 ```powershell
-.\run.ps1
+pip install -r requirements.txt
+.\run.ps1                         # PostgreSQL: load, check, join, build the model table
+python ml\automl.py --budget 60   # AutoML quick test (about 1 minute)
+python ml\automl.py               # AutoML full search (about 3 minutes)
 ```
 
-**2. AutoML:** train and compare the models.
+Then open `powerbi\FireCarbon.pbip` and click **Refresh**
+(see [docs/powerbi.md](docs/powerbi.md)).
 
-```powershell
-python ml\automl.py --budget 60   # quick test, about 1 minute
-python ml\automl.py               # full search, about 3 minutes
-```
+You need PostgreSQL with `psql` on the PATH, a database `firecarbon` and a
+read-only login `bi_reader`. Put the two data files in `data\`.
 
-`ml\automl.py` reads `ml.features` (400 plots from 19 fires). It then:
-
-- tunes four model types with FLAML: LightGBM, random forest, extra trees and XGBoost
-- tests them on **fires they have not seen**: 5 folds, with all plots of a fire held out together
-- compares each one with a baseline that always predicts the mean
-- prints RMSE and MAE, and saves the predictions, errors per fold and feature
-  importance to `ml.*` tables for Power BI
-
-**3. Power BI:** open `powerbi\FireCarbon.pbip`, click **Refresh**, and sign in
-as `bi_reader`. See [docs/powerbi.md](docs/powerbi.md) for details.
+**AutoML:** FLAML tunes LightGBM, random forest, extra trees and XGBoost. Each
+model is tested on fires it has not seen, with all plots of a fire held out
+together, and compared with a baseline that predicts the mean.
 
 ## Data checks
 
-`sql\40_checks.sql` tests every row. A **drop** removes the row. A **flag**
-keeps it and reports the problem. If more than 20% of the plot rows would be
-dropped, the run stops.
+A *drop* removes a row and a *flag* keeps it. The run stops if more than 20% of
+the plot rows would be dropped.
 
-- 13 duplicate Landsat rows are dropped.
-- 289 Landsat rows are flagged because their own carbon values belong to other
-  plots: the 2014 export attached them by row position. The model therefore
-  always takes carbon from the field-plot file.
+![Rows per check](docs/checks_rows.png)
 
-![Data checks](docs/powerbi_checks.png)
+![What each check found](docs/checks_table.png)
 
 ## Results
 
-Errors on held-out fires, ag_c_combusted in g C m⁻², latest 3-minute run:
+Random forest is the only model that clearly beats the baseline: RMSE 353 vs
+378 g C m⁻², MAE 249 vs 273. SR_B5 (near infrared) and wind speed matter most.
 
-| Model | RMSE | MAE |
-|---|---|---|
-| **Random forest** | **353.2** | **249.1** |
-| XGBoost | 364.0 | 257.6 |
-| LightGBM | 368.1 | 256.3 |
-| Baseline (mean) | 377.6 | 273.1 |
-| Extra trees | 379.2 | 276.2 |
+![Model comparison](docs/results_models.png)
 
-Random forest beats the baseline in all 5 folds: RMSE is 6.5% lower and MAE
-9% lower. The other models are within 5% of the baseline. The most useful
-predictors are SR_B5 (near infrared) and wind speed. The numbers shift a
-little from run to run.
+![Feature importance](docs/results_importance.png)
 
-![Model results](docs/powerbi_results.png)
+![Predicted vs measured](docs/results_scatter.png)
 
-## Repository
+## Data sources
 
-| Folder | Contents |
-|---|---|
-| `sql\` | pipeline, run in name order by `run.ps1` |
-| `ml\` | AutoML script |
-| `powerbi\` | Power BI projects: `FireCarbon` (checks and results), `CarbonPlots` (map and carbon statistics) |
-| `tools\` | generators for the raw tables and the Power BI projects |
-| `docs\` | Power BI guide and screenshots |
+- Field plots: Walker, X.J., et al. 2020. *ABoVE: Synthesis of Burned and
+  Unburned Forest Site Data, AK and Canada, 1983–2016.* ORNL DAAC.
+  [doi:10.3334/ORNLDAAC/1744](https://doi.org/10.3334/ORNLDAAC/1744)
+- Satellite: Landsat 8 Collection 2 Level-2 surface reflectance (U.S. Geological
+  Survey), sampled with Google Earth Engine.

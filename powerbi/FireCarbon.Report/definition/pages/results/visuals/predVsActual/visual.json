@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "predVsActual",
   "position": {
-    "x": 650,
-    "y": 130,
-    "z": 7,
-    "width": 620,
-    "height": 290,
-    "tabOrder": 7
+    "x": 450,
+    "y": 395,
+    "z": 11,
+    "width": 820,
+    "height": 320,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "scatterChart",
@@ -93,6 +93,61 @@
       }
     },
     "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Measured'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Predicted'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -107,7 +162,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Predicted vs measured ag_c_combusted, held-out fires (best model, or the one picked)'"
+                  "Value": "'Predicted vs measured ag_c_combusted (g C m-2)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
                 }
               }
             }

@@ -20,19 +20,19 @@ CREATE TABLE clean.check_catalog (
     PRIMARY KEY (source, check_name)
 );
 INSERT INTO clean.check_catalog VALUES
- ('plots', 'duplicate_plot_id',      'drop', 'Same project_id appears twice; the later line is dropped.'),
- ('plots', 'invalid_coordinates',    'drop', 'Latitude/longitude missing, -9999, or outside 40-75 N, 180-50 W. The plot cannot be linked by location.'),
- ('plots', 'burn_year_after_2016',   'drop', 'The ABoVE synthesis covers fires up to 2016; a later burn year is a typo.'),
- ('plots', 'control_plot',           'flag', 'Unburned control plot (burn_year is not a year). Kept for the map, never matched to a fire.'),
- ('plots', 'target_missing',         'flag', 'ag_c_combusted is -9999. Kept, but cannot be used to train or score a model.'),
- ('plots', 'bg_c_missing',           'flag', 'bg_c_combusted is -9999. Kept; left out of below-ground statistics.'),
- ('plots', 'predictor_missing',      'flag', 'A fire-weather predictor (drought_code, ffmc, wind_speed, temperature) is -9999. Kept; the models handle missing values.'),
- ('plots', 'agc_exceeds_prefire',    'flag', 'More above-ground carbon burned than existed before the fire: physically impossible.'),
- ('agc',   'invalid_coordinates',    'drop', 'Latitude/longitude missing or outside the study region.'),
- ('agc',   'duplicate_agc_row',      'drop', 'Same burn year, location and band values as an earlier line: a repeated export of one pixel.'),
- ('agc',   'negative_reflectance',   'flag', 'A Landsat surface-reflectance band is below 0. Small negatives are a known artefact of the scaling; kept.'),
- ('agc',   'agc_unmatched',          'flag', 'No field plot of the same burn year within 30 m. Kept in clean.agc_points, but has no target.'),
- ('agc',   'agc_carbon_mismatch',    'flag', 'The AGC file''s own ag_c_combusted differs from the plot at that location (the 2014 export attached carbon by row position). The plot file''s value is used.');
+ ('plots', 'duplicate_plot_id',      'drop', 'project_id seen before.'),
+ ('plots', 'invalid_coordinates',    'drop', 'Location missing or outside 40-75 N, 180-50 W.'),
+ ('plots', 'burn_year_after_2016',   'drop', 'Dataset ends in 2016, so a later year is a typo.'),
+ ('plots', 'control_plot',           'flag', 'Unburned control plot; kept for maps only.'),
+ ('plots', 'target_missing',         'flag', 'ag_c_combusted is -9999; not used by the models.'),
+ ('plots', 'bg_c_missing',           'flag', 'bg_c_combusted is -9999.'),
+ ('plots', 'predictor_missing',      'flag', 'A weather predictor is -9999; models fill it in.'),
+ ('plots', 'agc_exceeds_prefire',    'flag', 'More carbon burned than existed: impossible.'),
+ ('agc',   'invalid_coordinates',    'drop', 'Location missing or outside the study region.'),
+ ('agc',   'duplicate_agc_row',      'drop', 'Repeated export of the same pixel.'),
+ ('agc',   'negative_reflectance',   'flag', 'Reflectance below 0 (a known Landsat artefact).'),
+ ('agc',   'agc_unmatched',          'flag', 'No field plot within 30 m.'),
+ ('agc',   'agc_carbon_mismatch',    'flag', 'Its carbon belongs to another plot; plot-file carbon is used.');
 
 -- ---------------------------------------------------------------- plots --
 INSERT INTO clean.check_results

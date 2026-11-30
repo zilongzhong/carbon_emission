@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "modelTable",
   "position": {
-    "x": 440,
-    "y": 430,
-    "z": 9,
-    "width": 830,
-    "height": 150,
-    "tabOrder": 9
+    "x": 450,
+    "y": 105,
+    "z": 6,
+    "width": 470,
+    "height": 285,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "tableEx",
@@ -90,7 +90,40 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model comparison'"
+                  "Value": "'Model comparison (g C m-2)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

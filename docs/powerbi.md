@@ -1,13 +1,12 @@
 # Power BI
 
 The report is a Power BI project: `powerbi\FireCarbon.pbip`. It reads the
-PostgreSQL views in `mart` and `ml`. Its two pages are:
+PostgreSQL views in `mart` and `ml`. Its pages:
 
-1. **Data checks:** rows dropped and flagged per check, rows through the pipeline,
-   and what each check means.
-2. **Model results:** held-out RMSE and MAE for each model against the mean baseline,
-   predicted vs measured values, permutation importance, and which fires were held
-   out in each fold.
+1. **Data checks:** rows dropped and flagged per check, and rows through the pipeline.
+2. **Model results:** RMSE and MAE per model against the mean baseline, predicted
+   vs measured values, and feature importance.
+3. **Folds:** error per fold, and which fires were held out.
 
 `tools\build_powerbi_ml.py` generates the project. Rebuild it after changing the
 script rather than editing the JSON by hand.

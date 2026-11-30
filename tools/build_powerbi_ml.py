@@ -104,34 +104,42 @@ model = model_files(tables, rels, {"PgServer": "localhost", "PgDatabase": "firec
 
 SEV = {"drop": "#C0392B", "flag": "#E0A526"}
 BASE_GREY = {"Baseline (mean)": "#9AA0A6"}
-labels = {"labels": [{"properties": {"show": lit("true")}}]}
+
+
+def labels():
+    return {"labels": [{"properties": {"show": lit("true")}}]}
 
 
 def total(table, c):
     return {"Aggregation": {"Expression": col(table, c), "Function": 0}}   # Sum
 
 
-def card(name, m, table, title, x, z):
-    return visual(name, "card", (x, 10, 300, 110, z), {"Values": [meas(table, m)]}, title)
+def card(name, m, table, title, x, z, w=300):
+    return visual(name, "card", (x, 10, w, 90, z), {"Values": [meas(table, m)]}, title)
+
+
+def axis_titles(x, y):
+    return {"categoryAxis": [{"properties": {"titleText": text(x)}}],
+            "valueAxis": [{"properties": {"titleText": text(y)}}]}
 
 
 pages = {
     "checks": {"displayName": "Data checks", "visuals": [
         card("cRows", "Plot rows in file", "RowFlow", "Plot rows in the file", 10, 1),
         card("cDrop", "Rows dropped", "RejectSummary", "Rows dropped (both files)", 325, 2),
-        card("cFlag", "Rows flagged", "RejectSummary", "Rows flagged (kept, reported)", 640, 3),
-        card("cRate", "Plot drop rate", "RejectSummary", "Plot drop rate (stop rule at 20%)", 955, 4),
-        visual("byCheck", "clusteredBarChart", (10, 130, 620, 300, 5), {
+        card("cFlag", "Rows flagged", "RejectSummary", "Rows flagged (kept)", 640, 3),
+        card("cRate", "Plot drop rate", "RejectSummary", "Plot drop rate (stop at 20%)", 955, 4),
+        visual("byCheck", "clusteredBarChart", (10, 120, 620, 310, 5), {
             "Category": [col("RejectSummary", "check_name")],
             "Series": [col("RejectSummary", "severity")],
             "Y": [total("RejectSummary", "n_rows")],
         }, "Rows per check (red = drop, amber = flag)",
-            objects={"dataPoint": series_colours(col("RejectSummary", "severity"), SEV), **labels}),
-        visual("flow", "clusteredColumnChart", (640, 130, 630, 300, 6), {
+            objects={"dataPoint": series_colours(col("RejectSummary", "severity"), SEV), **labels()}),
+        visual("flow", "clusteredColumnChart", (640, 120, 630, 310, 6), {
             "Category": [col("RowFlow", "step")],
             "Series": [col("RowFlow", "source")],
             "Y": [total("RowFlow", "n")],
-        }, "Rows through the pipeline", sort=col("RowFlow", "step_order"), objects=labels),
+        }, "Rows through the pipeline", sort=col("RowFlow", "step_order"), objects=labels()),
         visual("summary", "tableEx", (10, 440, 1260, 270, 7), {"Values": [
             col("RejectSummary", c) for c in ("source", "severity", "check_name", "n_rows", "pct_of_source",
                                               "explanation")]},
@@ -140,37 +148,74 @@ pages = {
     "results": {"displayName": "Model results", "visuals": [
         card("cMae", "Best MAE", "ModelResults", "Best MAE (g C m-2)", 10, 1),
         card("cBest", "Best RMSE", "ModelResults", "Best RMSE (g C m-2)", 325, 2),
-        card("cBase", "Baseline RMSE", "ModelResults", "Baseline RMSE (predicts the mean)", 640, 3),
-        card("cGain", "RMSE gain vs baseline", "ModelResults", "RMSE improvement over baseline", 955, 4),
-        visual("rmseByModel", "clusteredBarChart", (10, 130, 420, 290, 5), {
+        card("cBase", "Baseline RMSE", "ModelResults", "Baseline RMSE (mean)", 640, 3),
+        card("cGain", "RMSE gain vs baseline", "ModelResults", "RMSE gain vs baseline", 955, 4),
+        visual("rmseByModel", "clusteredBarChart", (10, 105, 430, 285, 5), {
             "Category": [col("ModelResults", "model")],
             "Y": [{"Aggregation": {"Expression": col("ModelResults", "rmse"), "Function": 1}}],
-        }, "RMSE on held-out fires (lower is better; grey = baseline)", sort={"Aggregation": {"Expression": col("ModelResults", "rmse"), "Function": 1}},
-            objects={"dataPoint": series_colours(col("ModelResults", "model"), BASE_GREY), **labels}),
-        visual("slModel", "slicer", (440, 130, 200, 170, 6),
-               {"Values": [col("ModelResults", "model")]}, "Model (filters the charts)"),
-        visual("cShown", "card", (440, 310, 200, 110, 11),
-               {"Values": [meas("ModelResults", "Shown model")]}, "Model shown in the charts",
-               objects={"labels": [{"properties": {"fontSize": lit("14D")}}]}),
-        visual("predVsActual", "scatterChart", (650, 130, 620, 290, 7), {
+        }, "RMSE on held-out fires (grey = baseline)",
+            sort={"Aggregation": {"Expression": col("ModelResults", "rmse"), "Function": 1}},
+            objects={"dataPoint": series_colours(col("ModelResults", "model"), BASE_GREY), **labels(),
+                     "categoryAxis": [{"properties": {"titleText": text(""), "maxMarginFactor": lit("55L")}}],
+                     "valueAxis": [{"properties": {"titleText": text("RMSE (g C m-2)")}}]}),
+        visual("modelTable", "tableEx", (450, 105, 470, 285, 6), {"Values": [
+            col("ModelResults", c) for c in ("model", "rmse", "mae", "beats_baseline")]},
+            "Model comparison (g C m-2)"),
+        visual("predVsActual", "scatterChart", (450, 395, 820, 320, 11), {
             "Category": [col("Predictions", "plot_key")],
             "Series": [col("Predictions", "burn_year")],
             "X": [{"Aggregation": {"Expression": col("Predictions", "actual"), "Function": 1}}],
             "Y": [meas("Predictions", "Predicted (shown model)")],
-        }, "Predicted vs measured ag_c_combusted, held-out fires (best model, or the one picked)"),
-        visual("importance", "clusteredBarChart", (10, 430, 420, 280, 8), {
+        }, "Predicted vs measured ag_c_combusted (g C m-2)",
+            objects=axis_titles("Measured", "Predicted")),
+        visual("slModel", "slicer", (930, 105, 340, 180, 7),
+               {"Values": [col("ModelResults", "model")]}, "Pick a model"),
+        visual("cShown", "card", (930, 290, 340, 100, 8),
+               {"Values": [meas("ModelResults", "Shown model")]}, "Shown in the charts",
+               objects={"labels": [{"properties": {"fontSize": lit("16D")}}]}),
+        visual("importance", "clusteredBarChart", (10, 395, 430, 320, 9), {
             "Category": [col("Importance", "feature")],
             "Y": [meas("Importance", "Importance (shown model)")],
-        }, "Permutation importance, best model or the one picked (RMSE increase when shuffled)",
-            sort=(meas("Importance", "Importance (shown model)"), "Descending"), objects=labels),
-        visual("modelTable", "tableEx", (440, 430, 830, 150, 9), {"Values": [
-            col("ModelResults", c) for c in ("model", "rmse", "mae", "beats_baseline")]},
-            "Model comparison"),
-        visual("foldTable", "tableEx", (440, 590, 830, 120, 10), {"Values": [
+        }, "Feature importance (RMSE increase when shuffled)",
+            sort=(meas("Importance", "Importance (shown model)"), "Descending"),
+            objects={**labels(), "categoryAxis": [{"properties": {"titleText": text(""), "fontSize": lit("11D"), "innerPadding": lit("10L")}}],
+                     "valueAxis": [{"properties": {"titleText": text("RMSE increase")}}]}),
+    ]},
+    "folds": {"displayName": "Folds", "visuals": [
+        visual("foldTable", "tableEx", (10, 10, 1260, 700, 1), {"Values": [
             col("FoldResults", c) for c in ("model", "fold", "test_fires", "n_test", "rmse", "mae")]},
-            "Per fold: which fires were held out"),
+            "Error per fold, and which fires were held out (g C m-2)"),
     ]},
 }
+
+
+def readable(v):
+    """Larger, darker text so the report (and its screenshots) are easy to read."""
+    vis, vtype = v["visual"], v["visual"]["visualType"]
+    for t in vis.get("visualContainerObjects", {}).get("title", []):
+        t["properties"].update({"fontSize": lit("13D"), "fontColor": {"solid": {"color": text("#252423")}}})
+    objs = vis.setdefault("objects", {})
+
+    def put(obj, prop, value):
+        entries = objs.setdefault(obj, [{"properties": {}}])
+        entries[0].setdefault("properties", {}).setdefault(prop, value)
+
+    if vtype in ("clusteredBarChart", "clusteredColumnChart", "scatterChart"):
+        for obj in ("categoryAxis", "valueAxis", "legend"):
+            put(obj, "fontSize", lit("12D"))
+        if "labels" in objs:
+            put("labels", "fontSize", lit("11D"))
+        if vtype == "clusteredBarChart":           # room for long category names
+            put("categoryAxis", "maxMarginFactor", lit("45L"))
+    elif vtype == "tableEx":
+        put("grid", "textSize", lit("11D"))
+    elif vtype == "card":
+        put("categoryLabels", "show", lit("false"))   # the title already says what it is
+
+
+for page in pages.values():
+    for v in page["visuals"]:
+        readable(v)
 
 out = write_project(ROOT / "powerbi", NAME, model, report_files(pages, f"{NAME}.SemanticModel"))
 print(f"wrote {out} ({sum(len(p['visuals']) for p in pages.values())} visuals on {len(pages)} pages)")

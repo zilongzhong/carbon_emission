@@ -6,7 +6,7 @@
     "y": 10,
     "z": 3,
     "width": 300,
-    "height": 110,
+    "height": 90,
     "tabOrder": 3
   },
   "visual": {
@@ -48,7 +48,40 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rows flagged (kept, reported)'"
+                  "Value": "'Rows flagged (kept)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

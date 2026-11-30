@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slModel",
   "position": {
-    "x": 440,
-    "y": 130,
-    "z": 6,
-    "width": 200,
-    "height": 170,
-    "tabOrder": 6
+    "x": 930,
+    "y": 105,
+    "z": 7,
+    "width": 340,
+    "height": 180,
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "slicer",
@@ -48,13 +48,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model (filters the charts)'"
+                  "Value": "'Pick a model'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "objects": {}
   }
 }
