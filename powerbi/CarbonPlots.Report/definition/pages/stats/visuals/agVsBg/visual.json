@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "agVsBg",
+  "position": {
+    "x": 780,
+    "y": 320,
+    "z": 4,
+    "width": 490,
+    "height": 390,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FieldPlots"
+                    }
+                  },
+                  "Property": "plot_id"
+                }
+              },
+              "queryRef": "FieldPlots.plot_id",
+              "nativeQueryRef": "plot_id"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FieldPlots"
+                    }
+                  },
+                  "Property": "burn_year"
+                }
+              },
+              "queryRef": "FieldPlots.burn_year",
+              "nativeQueryRef": "burn_year"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FieldPlots"
+                        }
+                      },
+                      "Property": "ag_c_combusted"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(FieldPlots.ag_c_combusted)",
+              "nativeQueryRef": "Average of ag_c_combusted"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FieldPlots"
+                        }
+                      },
+                      "Property": "bg_c_combusted"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(FieldPlots.bg_c_combusted)",
+              "nativeQueryRef": "Average of bg_c_combusted"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A6FBB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "FieldPlots"
+                          }
+                        },
+                        "Property": "burn_year"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2014'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E08A1E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "FieldPlots"
+                          }
+                        },
+                        "Property": "burn_year"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2015'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ag_c_combusted vs bg_c_combusted, one point per plot'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

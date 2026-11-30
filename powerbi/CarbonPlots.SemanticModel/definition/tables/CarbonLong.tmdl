@@ -1,0 +1,59 @@
+table CarbonLong
+	lineageTag: 99d0342a-ffc6-59ce-ad93-527104f9c688
+
+	measure 'Mean carbon' = AVERAGE ( CarbonLong[value] )
+		formatString: #,0
+		lineageTag: 447766da-c7d7-5801-87ea-fb3b5582eabb
+
+	measure 'Median carbon' = MEDIAN ( CarbonLong[value] )
+		formatString: #,0
+		lineageTag: c76882f1-7494-5845-ad6e-ead2f495ac10
+
+	measure 'SD carbon' = STDEV.S ( CarbonLong[value] )
+		formatString: #,0
+		lineageTag: e859cda7-cdd3-577b-babc-4441c6c2dac3
+
+	column plot_id
+		dataType: string
+		lineageTag: 664ebd77-d0b6-5847-997e-5b04add77aae
+		summarizeBy: none
+		sourceColumn: plot_id
+
+		annotation SummarizationSetBy = User
+
+	column burn_year
+		dataType: string
+		lineageTag: 537bd923-f2f4-5755-b3f4-912e8e4186c6
+		summarizeBy: none
+		sourceColumn: burn_year
+
+		annotation SummarizationSetBy = User
+
+	column variable
+		dataType: string
+		lineageTag: 641ae8b4-47c2-5dca-82b5-ad59b2240ae4
+		summarizeBy: none
+		sourceColumn: variable
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f97957e4-d373-597b-b683-4d61e5eced89
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	partition CarbonLong = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="carbon_long"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"value", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

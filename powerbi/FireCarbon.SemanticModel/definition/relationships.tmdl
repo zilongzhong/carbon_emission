@@ -1,0 +1,11 @@
+relationship b574899c-8d25-5aca-88bf-b05865c0c11f
+	fromColumn: Predictions.model
+	toColumn: ModelResults.model
+
+relationship 0bd794bd-ca6b-51a1-98e1-d965e33e8ca3
+	fromColumn: FoldResults.model
+	toColumn: ModelResults.model
+
+relationship e335bae4-a7f7-5371-9341-9e93d84b234a
+	fromColumn: Importance.model
+	toColumn: ModelResults.model

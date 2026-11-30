@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS raw.agc_points CASCADE;
+CREATE TABLE raw.agc_points (
+    "system:index" text,
+    "dem" text,
+    "latitude" text,
+    "longitude" text,
+    "sr_b2" text,
+    "sr_b3" text,
+    "sr_b4" text,
+    "sr_b5" text,
+    "sr_b6" text,
+    "sr_b7" text,
+    "st_b10" text,
+    "dnbr" text,
+    "max_t" text,
+    "mean_rh" text,
+    "mean_t" text,
+    "tree" text,
+    ".geo" text,
+    "lat" text,
+    "lon" text,
+    "fire_weather_index" text,
+    "drought_code" text,
+    "drought_factor" text,
+    "burn_year" text,
+    "ag_c_combusted" text,
+    "bg_c_combusted" text,
+    row_no bigint GENERATED ALWAYS AS IDENTITY
+);
+\copy raw.agc_points ("system:index", "dem", "latitude", "longitude", "sr_b2", "sr_b3", "sr_b4", "sr_b5", "sr_b6", "sr_b7", "st_b10", "dnbr", "max_t", "mean_rh", "mean_t", "tree", ".geo", "lat", "lon", "fire_weather_index", "drought_code", "drought_factor", "burn_year", "ag_c_combusted", "bg_c_combusted") FROM 'data/AGC_bands_dNBR_1415.csv' WITH (FORMAT csv, HEADER true)

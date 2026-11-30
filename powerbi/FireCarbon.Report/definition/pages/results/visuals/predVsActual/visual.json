@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "predVsActual",
+  "position": {
+    "x": 650,
+    "y": 130,
+    "z": 7,
+    "width": 620,
+    "height": 290,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Predictions"
+                    }
+                  },
+                  "Property": "plot_key"
+                }
+              },
+              "queryRef": "Predictions.plot_key",
+              "nativeQueryRef": "plot_key"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Predictions"
+                    }
+                  },
+                  "Property": "burn_year"
+                }
+              },
+              "queryRef": "Predictions.burn_year",
+              "nativeQueryRef": "burn_year"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Predictions"
+                        }
+                      },
+                      "Property": "actual"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Predictions.actual)",
+              "nativeQueryRef": "Average of actual"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Predictions"
+                    }
+                  },
+                  "Property": "Predicted (shown model)"
+                }
+              },
+              "queryRef": "Predictions.Predicted (shown model)",
+              "nativeQueryRef": "Predicted (shown model)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Predicted vs measured ag_c_combusted, held-out fires (best model, or the one picked)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

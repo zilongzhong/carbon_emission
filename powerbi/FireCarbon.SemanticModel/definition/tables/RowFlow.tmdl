@@ -1,0 +1,57 @@
+table RowFlow
+	lineageTag: 36b2794c-0f88-5c09-91ff-74a37aac0c62
+
+	measure 'Plot rows in file' = CALCULATE ( SUM ( RowFlow[n] ), RowFlow[source] = "plots", RowFlow[step_order] = 1 )
+		formatString: #,0
+		lineageTag: b59c6534-b0fe-5e49-8bc6-4b98cb9d9530
+
+	measure 'Plots in model table' = CALCULATE ( SUM ( RowFlow[n] ), RowFlow[source] = "plots", RowFlow[step_order] = 4 )
+		formatString: #,0
+		lineageTag: 3656dbe4-0de2-52f7-87b6-a92cd1007cbb
+
+	column source
+		dataType: string
+		lineageTag: be3fe71c-939d-5502-b76d-4cd197605d47
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column step_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f4a2ae4-c6a9-587c-baae-058e7f3fd00c
+		summarizeBy: none
+		sourceColumn: step_order
+
+		annotation SummarizationSetBy = User
+
+	column step
+		dataType: string
+		sortByColumn: step_order
+		lineageTag: e44bbc6d-6ff7-582e-bc80-1129f9d74625
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = User
+
+	column n
+		dataType: int64
+		formatString: #,0
+		lineageTag: 29ab7389-2416-52ee-aeba-40ad2cb38b42
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	partition RowFlow = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="v_row_flow"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"step_order", Int64.Type}, {"n", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cBest",
+  "position": {
+    "x": 325,
+    "y": 10,
+    "z": 2,
+    "width": 300,
+    "height": 110,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelResults"
+                    }
+                  },
+                  "Property": "Best RMSE"
+                }
+              },
+              "queryRef": "ModelResults.Best RMSE",
+              "nativeQueryRef": "Best RMSE"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Best RMSE (g C m-2)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

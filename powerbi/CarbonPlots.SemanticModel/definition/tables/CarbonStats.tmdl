@@ -1,0 +1,102 @@
+table CarbonStats
+	lineageTag: 719e0454-68a8-5e39-9637-5d6e4804fa97
+
+	column burn_year
+		dataType: string
+		lineageTag: 89072e99-22f3-59da-a28d-883daed6238c
+		summarizeBy: none
+		sourceColumn: burn_year
+
+		annotation SummarizationSetBy = User
+
+	column variable
+		dataType: string
+		lineageTag: ad57d36d-7e0b-5c66-ad43-21802600695b
+		summarizeBy: none
+		sourceColumn: variable
+
+		annotation SummarizationSetBy = User
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: c9ba0b65-465b-50cc-aee0-7a2327f1f634
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column mean
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d16e626c-e4f5-5ee1-bfc7-884c05add132
+		summarizeBy: none
+		sourceColumn: mean
+
+		annotation SummarizationSetBy = User
+
+	column sd
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2d986f15-db79-5095-bf76-8f6e350eee4b
+		summarizeBy: none
+		sourceColumn: sd
+
+		annotation SummarizationSetBy = User
+
+	column min
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6190d381-226f-5c93-aad8-1595f9a6488b
+		summarizeBy: none
+		sourceColumn: min
+
+		annotation SummarizationSetBy = User
+
+	column p25
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b28525ae-ad72-5fdb-8e14-f50fed5c9d34
+		summarizeBy: none
+		sourceColumn: p25
+
+		annotation SummarizationSetBy = User
+
+	column median
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 585dd76e-8163-524d-8c0c-243a2b686009
+		summarizeBy: none
+		sourceColumn: median
+
+		annotation SummarizationSetBy = User
+
+	column p75
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b46faf90-b042-544b-b910-537688152595
+		summarizeBy: none
+		sourceColumn: p75
+
+		annotation SummarizationSetBy = User
+
+	column max
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e996ea54-10a1-5b75-9754-5f7e531b4ec4
+		summarizeBy: none
+		sourceColumn: max
+
+		annotation SummarizationSetBy = User
+
+	partition CarbonStats = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="carbon_stats"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"mean", type number}, {"sd", type number}, {"min", type number}, {"p25", type number}, {"median", type number}, {"p75", type number}, {"max", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

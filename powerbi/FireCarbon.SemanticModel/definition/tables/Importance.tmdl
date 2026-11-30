@@ -1,0 +1,51 @@
+table Importance
+	lineageTag: 87081dd8-003d-59b6-882d-ffd739d1030f
+
+	measure 'Importance (shown model)' = VAR m = [Shown model] RETURN CALCULATE ( AVERAGE ( Importance[importance] ), REMOVEFILTERS ( ModelResults ), Importance[model] = m )
+		formatString: #,0.0
+		lineageTag: c32b82b7-a312-56c1-874b-b78dfc46fefe
+
+	column run_id
+		dataType: string
+		lineageTag: a5dcf08d-6562-52ae-b827-53ec1112a828
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 247496e3-43d9-585e-b878-047b37c74c2c
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column feature
+		dataType: string
+		lineageTag: 85d909a8-67db-513d-a0b1-a8bb0ae49ed3
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column importance
+		dataType: double
+		formatString: #,0.0
+		lineageTag: baf4de86-ec23-57bf-825f-b9e3525ce063
+		summarizeBy: none
+		sourceColumn: importance
+
+		annotation SummarizationSetBy = User
+
+	partition Importance = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="ml", Item="v_feature_importance"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"importance", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

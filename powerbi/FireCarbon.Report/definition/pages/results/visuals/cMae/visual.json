@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cMae",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 1,
+    "width": 300,
+    "height": 110,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelResults"
+                    }
+                  },
+                  "Property": "Best MAE"
+                }
+              },
+              "queryRef": "ModelResults.Best MAE",
+              "nativeQueryRef": "Best MAE"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Best MAE (g C m-2)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

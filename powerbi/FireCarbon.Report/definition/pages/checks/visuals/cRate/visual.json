@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cRate",
+  "position": {
+    "x": 955,
+    "y": 10,
+    "z": 4,
+    "width": 300,
+    "height": 110,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "Plot drop rate"
+                }
+              },
+              "queryRef": "RejectSummary.Plot drop rate",
+              "nativeQueryRef": "Plot drop rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plot drop rate (stop rule at 20%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

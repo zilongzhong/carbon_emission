@@ -1,0 +1,67 @@
+table PipelineCounts
+	lineageTag: 4100acd1-5010-57e2-bbb7-6c06650dbeea
+
+	column burn_year
+		dataType: string
+		lineageTag: bb0ccbe0-2f6b-5391-a418-97a01285748f
+		summarizeBy: none
+		sourceColumn: burn_year
+
+		annotation SummarizationSetBy = User
+
+	column agc_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: bedef078-48f6-562a-aaa3-f5f75e56183e
+		summarizeBy: none
+		sourceColumn: agc_rows
+
+		annotation SummarizationSetBy = User
+
+	column agc_rows_linked
+		dataType: int64
+		formatString: #,0
+		lineageTag: fc8409c0-3e44-527e-8381-0c5e9785f49a
+		summarizeBy: none
+		sourceColumn: agc_rows_linked
+
+		annotation SummarizationSetBy = User
+
+	column linked_plots
+		dataType: int64
+		formatString: #,0
+		lineageTag: 882d0f40-6915-5933-88fc-ce5f01939c56
+		summarizeBy: none
+		sourceColumn: linked_plots
+
+		annotation SummarizationSetBy = User
+
+	column plots_rejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7d3fbdb9-f2ca-5c8a-81ed-90cf888258af
+		summarizeBy: none
+		sourceColumn: plots_rejected
+
+		annotation SummarizationSetBy = User
+
+	column plots_valid
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8b042cd-4d34-581c-80a2-cbe5722ec0d9
+		summarizeBy: none
+		sourceColumn: plots_valid
+
+		annotation SummarizationSetBy = User
+
+	partition PipelineCounts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="pipeline_counts"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

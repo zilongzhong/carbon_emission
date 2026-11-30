@@ -1,0 +1,137 @@
+table FieldPlots
+	lineageTag: 5f32c485-ed6c-578e-8736-1fec57da837b
+
+	measure 'Valid plots' = COUNTROWS ( FieldPlots )
+		formatString: #,0
+		lineageTag: 75743f09-4590-5614-b114-50fe5d5d2933
+
+	column plot_id
+		dataType: string
+		lineageTag: 417f3bb5-aa91-5321-a980-896a0e7ddd4b
+		summarizeBy: none
+		sourceColumn: plot_id
+
+		annotation SummarizationSetBy = User
+
+	column project_name
+		dataType: string
+		lineageTag: 49515e73-64e5-5925-8db0-4fc75ac6ddf7
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = User
+
+	column site
+		dataType: string
+		lineageTag: 9725b3a7-7540-56dd-8a08-5fcb83a39caf
+		summarizeBy: none
+		sourceColumn: site
+
+		annotation SummarizationSetBy = User
+
+	column burn_year
+		dataType: string
+		lineageTag: e980a42f-79ec-531e-a5c8-23a7de845c0d
+		summarizeBy: none
+		sourceColumn: burn_year
+
+		annotation SummarizationSetBy = User
+
+	column ecoregion
+		dataType: string
+		lineageTag: 0910c29a-214d-569a-8de4-6a85308166a2
+		summarizeBy: none
+		sourceColumn: ecoregion
+
+		annotation SummarizationSetBy = User
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 8b5ac3ae-2b4b-513c-9612-37122bce0710
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: a9e99cb6-ff1e-5211-826b-79d72bf958a6
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+	column dob
+		dataType: double
+		formatString: 0.0
+		lineageTag: f1a0eb0a-8249-504c-80e3-aab83aebdcab
+		summarizeBy: none
+		sourceColumn: dob
+
+		annotation SummarizationSetBy = User
+
+	column ag_c_combusted
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d083a7f6-963a-5e2e-a2b1-9e347b614981
+		summarizeBy: none
+		sourceColumn: ag_c_combusted
+
+		annotation SummarizationSetBy = User
+
+	column bg_c_combusted
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ba40db40-f171-5048-9e8a-eea44cd9c367
+		summarizeBy: none
+		sourceColumn: bg_c_combusted
+
+		annotation SummarizationSetBy = User
+
+	column n_agc_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: c824653c-20a5-54d4-b84f-3a08c06652d5
+		summarizeBy: none
+		sourceColumn: n_agc_rows
+
+		annotation SummarizationSetBy = User
+
+	column dist_m
+		dataType: double
+		formatString: 0.0
+		lineageTag: 55892ad1-face-52d2-a22b-e04252babf1e
+		summarizeBy: none
+		sourceColumn: dist_m
+
+		annotation SummarizationSetBy = User
+
+	column ag_class
+		dataType: string
+		lineageTag: aae4e9b7-2b1e-5d49-a122-739cb85b76ea
+		summarizeBy: none
+		sourceColumn: ag_class
+
+		annotation SummarizationSetBy = User
+
+	column bg_class
+		dataType: string
+		lineageTag: efceca13-5337-5e45-9816-634557b4c416
+		summarizeBy: none
+		sourceColumn: bg_class
+
+		annotation SummarizationSetBy = User
+
+	partition FieldPlots = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="field_plots"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"latitude", type number}, {"longitude", type number}, {"dob", type number}, {"ag_c_combusted", type number}, {"bg_c_combusted", type number}, {"dist_m", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

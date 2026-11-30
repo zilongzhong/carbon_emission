@@ -1,0 +1,132 @@
+table ModelResults
+	lineageTag: 93542661-005a-5ff2-b12d-ba4d3087fcf4
+
+	measure 'Baseline RMSE' = CALCULATE ( MIN ( ModelResults[rmse] ), ModelResults[is_baseline] = TRUE () )
+		formatString: #,0.0
+		lineageTag: dd92656f-d75b-52c1-96e2-30fccb4b7ff8
+
+	measure 'Best RMSE' = CALCULATE ( MIN ( ModelResults[rmse] ), ModelResults[is_baseline] = FALSE () )
+		formatString: #,0.0
+		lineageTag: 4975a85e-34cb-5801-8c8c-6482b68b380c
+
+	measure 'Best MAE' = CALCULATE ( MIN ( ModelResults[mae] ), ModelResults[is_baseline] = FALSE () )
+		formatString: #,0.0
+		lineageTag: 991c6ffd-cce5-5d2d-9e16-c65462b3f44c
+
+	measure 'RMSE gain vs baseline' = DIVIDE ( [Baseline RMSE] - [Best RMSE], [Baseline RMSE] )
+		formatString: 0.0%
+		lineageTag: eea60174-b59a-5dc1-bdf3-c93f46e0afa5
+
+	measure 'Held-out fires' = MAX ( ModelResults[n_fires] )
+		formatString: #,0
+		lineageTag: d63dacbb-1de5-5b2e-b6db-2995de08aaee
+
+	measure 'Shown model' = IF ( HASONEVALUE ( ModelResults[model] ), VALUES ( ModelResults[model] ), MAXX ( TOPN ( 1, FILTER ( ALL ( ModelResults ), ModelResults[is_baseline] = FALSE () ), ModelResults[rmse], ASC ), ModelResults[model] ) )
+		formatString: General
+		lineageTag: 73471191-3326-50c0-98a6-670420224317
+
+	column run_id
+		dataType: string
+		lineageTag: f6fde26d-c502-5e9f-b0dc-f11b7f31ccbf
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 5c2b1229-61e5-536d-8036-da7512bca9ba
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column is_baseline
+		dataType: boolean
+		lineageTag: f3d3f708-7ce3-5a92-ad0c-facd7a4c2130
+		summarizeBy: none
+		sourceColumn: is_baseline
+
+		annotation SummarizationSetBy = User
+
+	column rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 88e38f65-ecf5-5d63-9d40-62ea212b35c3
+		summarizeBy: none
+		sourceColumn: rmse
+
+		annotation SummarizationSetBy = User
+
+	column mae
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e1d32435-f22f-5013-a16f-b7f221d214c2
+		summarizeBy: none
+		sourceColumn: mae
+
+		annotation SummarizationSetBy = User
+
+	column beats_baseline
+		dataType: boolean
+		lineageTag: 58ba4409-f3f3-524f-888d-9724fd3a5c54
+		summarizeBy: none
+		sourceColumn: beats_baseline
+
+		annotation SummarizationSetBy = User
+
+	column best_config
+		dataType: string
+		lineageTag: e50e5136-bab6-544e-bc48-cfc7e0d45f70
+		summarizeBy: none
+		sourceColumn: best_config
+
+		annotation SummarizationSetBy = User
+
+	column budget_s
+		dataType: int64
+		formatString: #,0
+		lineageTag: fdf06084-df14-55f8-8819-85d6a15ee69a
+		summarizeBy: none
+		sourceColumn: budget_s
+
+		annotation SummarizationSetBy = User
+
+	column n_plots
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2099b11e-6bce-595e-915d-e87f3578ecba
+		summarizeBy: none
+		sourceColumn: n_plots
+
+		annotation SummarizationSetBy = User
+
+	column n_fires
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95f53034-cf05-5bd7-898a-cab560152c68
+		summarizeBy: none
+		sourceColumn: n_fires
+
+		annotation SummarizationSetBy = User
+
+	column n_folds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 018b1979-8a4e-545d-bb27-4ec0d004abb3
+		summarizeBy: none
+		sourceColumn: n_folds
+
+		annotation SummarizationSetBy = User
+
+	partition ModelResults = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="ml", Item="v_model_results"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"rmse", type number}, {"mae", type number}, {"budget_s", Int64.Type}, {"n_plots", Int64.Type}, {"n_fires", Int64.Type}, {"n_folds", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

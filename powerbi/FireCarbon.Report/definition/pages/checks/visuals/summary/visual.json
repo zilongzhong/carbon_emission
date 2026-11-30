@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "summary",
+  "position": {
+    "x": 10,
+    "y": 440,
+    "z": 7,
+    "width": 1260,
+    "height": 270,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "RejectSummary.source",
+              "nativeQueryRef": "source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "RejectSummary.severity",
+              "nativeQueryRef": "severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "check_name"
+                }
+              },
+              "queryRef": "RejectSummary.check_name",
+              "nativeQueryRef": "check_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "n_rows"
+                }
+              },
+              "queryRef": "RejectSummary.n_rows",
+              "nativeQueryRef": "n_rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "pct_of_source"
+                }
+              },
+              "queryRef": "RejectSummary.pct_of_source",
+              "nativeQueryRef": "pct_of_source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RejectSummary"
+                    }
+                  },
+                  "Property": "explanation"
+                }
+              },
+              "queryRef": "RejectSummary.explanation",
+              "nativeQueryRef": "explanation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What each check found'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+table FoldResults
+	lineageTag: 6a7d8dda-05a2-516a-a72d-896d7d20138b
+
+	column run_id
+		dataType: string
+		lineageTag: e3a19a2d-5fb1-5cc5-9963-2f759cd2296e
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 3fe84f35-b96c-5ffc-8a95-4ae8d5bf1db2
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column fold
+		dataType: int64
+		formatString: 0
+		lineageTag: 1555d8af-f431-5346-a683-d7db39f30ec2
+		summarizeBy: none
+		sourceColumn: fold
+
+		annotation SummarizationSetBy = User
+
+	column test_fires
+		dataType: string
+		lineageTag: 52c89b1c-73b5-5c1a-96ba-2524e8d5835e
+		summarizeBy: none
+		sourceColumn: test_fires
+
+		annotation SummarizationSetBy = User
+
+	column n_test
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24b25936-5e8b-5306-855a-1b6476561191
+		summarizeBy: none
+		sourceColumn: n_test
+
+		annotation SummarizationSetBy = User
+
+	column rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7fd7678e-0e06-594f-a3b3-e8f3eefbaf76
+		summarizeBy: none
+		sourceColumn: rmse
+
+		annotation SummarizationSetBy = User
+
+	column mae
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2dcf6205-f6fe-568f-a0c9-ad1c2b8cdff4
+		summarizeBy: none
+		sourceColumn: mae
+
+		annotation SummarizationSetBy = User
+
+	partition FoldResults = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="ml", Item="v_fold_results"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"fold", Int64.Type}, {"n_test", Int64.Type}, {"rmse", type number}, {"mae", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

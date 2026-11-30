@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "statTable",
+  "position": {
+    "x": 10,
+    "y": 320,
+    "z": 3,
+    "width": 760,
+    "height": 190,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "burn_year"
+                }
+              },
+              "queryRef": "CarbonStats.burn_year",
+              "nativeQueryRef": "burn_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "variable"
+                }
+              },
+              "queryRef": "CarbonStats.variable",
+              "nativeQueryRef": "variable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "n"
+                }
+              },
+              "queryRef": "CarbonStats.n",
+              "nativeQueryRef": "n"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "mean"
+                }
+              },
+              "queryRef": "CarbonStats.mean",
+              "nativeQueryRef": "mean"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "sd"
+                }
+              },
+              "queryRef": "CarbonStats.sd",
+              "nativeQueryRef": "sd"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "min"
+                }
+              },
+              "queryRef": "CarbonStats.min",
+              "nativeQueryRef": "min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "p25"
+                }
+              },
+              "queryRef": "CarbonStats.p25",
+              "nativeQueryRef": "p25"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "median"
+                }
+              },
+              "queryRef": "CarbonStats.median",
+              "nativeQueryRef": "median"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "p75"
+                }
+              },
+              "queryRef": "CarbonStats.p75",
+              "nativeQueryRef": "p75"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CarbonStats"
+                    }
+                  },
+                  "Property": "max"
+                }
+              },
+              "queryRef": "CarbonStats.max",
+              "nativeQueryRef": "max"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Summary statistics from PostgreSQL (mart.carbon_stats)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

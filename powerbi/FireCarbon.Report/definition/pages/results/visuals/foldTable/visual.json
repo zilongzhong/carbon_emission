@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "foldTable",
+  "position": {
+    "x": 440,
+    "y": 590,
+    "z": 10,
+    "width": 830,
+    "height": 120,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "FoldResults.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "fold"
+                }
+              },
+              "queryRef": "FoldResults.fold",
+              "nativeQueryRef": "fold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "test_fires"
+                }
+              },
+              "queryRef": "FoldResults.test_fires",
+              "nativeQueryRef": "test_fires"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "n_test"
+                }
+              },
+              "queryRef": "FoldResults.n_test",
+              "nativeQueryRef": "n_test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "rmse"
+                }
+              },
+              "queryRef": "FoldResults.rmse",
+              "nativeQueryRef": "rmse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FoldResults"
+                    }
+                  },
+                  "Property": "mae"
+                }
+              },
+              "queryRef": "FoldResults.mae",
+              "nativeQueryRef": "mae"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Per fold: which fires were held out'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

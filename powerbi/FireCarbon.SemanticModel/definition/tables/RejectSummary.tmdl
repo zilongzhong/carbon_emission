@@ -1,0 +1,76 @@
+table RejectSummary
+	lineageTag: 203a6855-08d2-5dd1-bc21-2c2370d475a8
+
+	measure 'Rows dropped' = CALCULATE ( SUM ( RejectSummary[n_rows] ), RejectSummary[severity] = "drop" )
+		formatString: #,0
+		lineageTag: 08ec6eff-bbfc-59a4-aa60-d475f8ca91ef
+
+	measure 'Rows flagged' = CALCULATE ( SUM ( RejectSummary[n_rows] ), RejectSummary[severity] = "flag" )
+		formatString: #,0
+		lineageTag: 87f4fab9-08da-5812-a22c-6b1f54a85fb4
+
+	measure 'Plot drop rate' = DIVIDE ( COALESCE ( CALCULATE ( SUM ( RejectSummary[n_rows] ), RejectSummary[severity] = "drop", RejectSummary[source] = "plots" ), 0 ), [Plot rows in file] )
+		formatString: 0.0%
+		lineageTag: 8d09ba5d-b680-50cd-badb-131b9b2d0c72
+
+	column source
+		dataType: string
+		lineageTag: 0889436c-0e73-517e-8eab-d718e3770e47
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: d348de06-ce48-56bb-977e-f1d5ff2125b6
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column check_name
+		dataType: string
+		lineageTag: 3470bf45-7547-5799-86aa-3b84940dccdd
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = User
+
+	column n_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 345f14be-707d-5235-b745-ca1ff260e5ef
+		summarizeBy: none
+		sourceColumn: n_rows
+
+		annotation SummarizationSetBy = User
+
+	column pct_of_source
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 12b28a3b-4b4a-52ac-803b-8a68672a5384
+		summarizeBy: none
+		sourceColumn: pct_of_source
+
+		annotation SummarizationSetBy = User
+
+	column explanation
+		dataType: string
+		lineageTag: 7576c74c-3e63-55fd-b58a-8a9400d37ce1
+		summarizeBy: none
+		sourceColumn: explanation
+
+		annotation SummarizationSetBy = User
+
+	partition RejectSummary = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="v_reject_summary"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"n_rows", Int64.Type}, {"pct_of_source", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cBase",
+  "position": {
+    "x": 640,
+    "y": 10,
+    "z": 3,
+    "width": 300,
+    "height": 110,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelResults"
+                    }
+                  },
+                  "Property": "Baseline RMSE"
+                }
+              },
+              "queryRef": "ModelResults.Baseline RMSE",
+              "nativeQueryRef": "Baseline RMSE"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Baseline RMSE (predicts the mean)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

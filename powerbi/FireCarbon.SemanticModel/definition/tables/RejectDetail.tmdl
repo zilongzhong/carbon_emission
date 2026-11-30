@@ -1,0 +1,63 @@
+table RejectDetail
+	lineageTag: 8bf52a3a-126f-5ab3-8577-35e5ab1527cc
+
+	column source
+		dataType: string
+		lineageTag: ee95cb5f-309d-519a-b42e-6de49118f56d
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column file_line
+		dataType: int64
+		formatString: 0
+		lineageTag: 25843e7d-0558-50d6-bb94-fb2da4837b5a
+		summarizeBy: none
+		sourceColumn: file_line
+
+		annotation SummarizationSetBy = User
+
+	column record_id
+		dataType: string
+		lineageTag: 77475c66-625c-57a3-87e0-3b028b4d4036
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = User
+
+	column check_name
+		dataType: string
+		lineageTag: 6819a331-f15d-5304-97d2-08d1cae74d54
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: e6f05aa7-a3e7-58f3-84fb-559911db8d2b
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column detail
+		dataType: string
+		lineageTag: 410e28db-c89b-5e42-9134-35c444f087aa
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = User
+
+	partition RejectDetail = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="mart", Item="v_reject_detail"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"file_line", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

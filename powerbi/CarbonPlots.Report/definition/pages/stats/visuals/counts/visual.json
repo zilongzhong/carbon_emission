@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "counts",
+  "position": {
+    "x": 10,
+    "y": 520,
+    "z": 5,
+    "width": 760,
+    "height": 190,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "burn_year"
+                }
+              },
+              "queryRef": "PipelineCounts.burn_year",
+              "nativeQueryRef": "burn_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "agc_rows"
+                }
+              },
+              "queryRef": "PipelineCounts.agc_rows",
+              "nativeQueryRef": "agc_rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "agc_rows_linked"
+                }
+              },
+              "queryRef": "PipelineCounts.agc_rows_linked",
+              "nativeQueryRef": "agc_rows_linked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "linked_plots"
+                }
+              },
+              "queryRef": "PipelineCounts.linked_plots",
+              "nativeQueryRef": "linked_plots"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "plots_rejected"
+                }
+              },
+              "queryRef": "PipelineCounts.plots_rejected",
+              "nativeQueryRef": "plots_rejected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PipelineCounts"
+                    }
+                  },
+                  "Property": "plots_valid"
+                }
+              },
+              "queryRef": "PipelineCounts.plots_valid",
+              "nativeQueryRef": "plots_valid"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rows at each step (AGC points linked to plots by location, then -9999 rows removed)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

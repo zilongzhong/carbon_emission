@@ -1,0 +1,97 @@
+table Predictions
+	lineageTag: 549b50c0-b3b2-5ef1-994d-f4de3fdf50c6
+
+	measure 'Mean absolute error' = AVERAGEX ( Predictions, ABS ( Predictions[actual] - Predictions[predicted] ) )
+		formatString: #,0.0
+		lineageTag: a2e8738e-8d6b-546c-9ab6-925bd0e2e1bb
+
+	measure 'Predicted (shown model)' = VAR m = [Shown model] RETURN CALCULATE ( AVERAGE ( Predictions[predicted] ), REMOVEFILTERS ( ModelResults ), Predictions[model] = m )
+		formatString: #,0.0
+		lineageTag: 01f936f5-032e-5655-af8e-370de172bd36
+
+	column run_id
+		dataType: string
+		lineageTag: 7f43f903-7f30-569e-8eb9-cc2031312859
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 7ea08f03-d6a9-5672-a012-de8c91da2813
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column plot_key
+		dataType: string
+		lineageTag: 7d0d03f2-df02-5992-bad2-3ef827968fc5
+		summarizeBy: none
+		sourceColumn: plot_key
+
+		annotation SummarizationSetBy = User
+
+	column fire_id
+		dataType: string
+		lineageTag: bc30ada3-a875-5194-8d28-cf9b5de0b911
+		summarizeBy: none
+		sourceColumn: fire_id
+
+		annotation SummarizationSetBy = User
+
+	column fold
+		dataType: int64
+		formatString: 0
+		lineageTag: d77c1a5a-8568-55f1-8181-114abc2e609b
+		summarizeBy: none
+		sourceColumn: fold
+
+		annotation SummarizationSetBy = User
+
+	column actual
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4cc53423-9d67-597b-bcf5-dd02970762e5
+		summarizeBy: none
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = User
+
+	column predicted
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 35f8be46-6a0d-596c-b5c8-d0eb4e63a352
+		summarizeBy: none
+		sourceColumn: predicted
+
+		annotation SummarizationSetBy = User
+
+	column burn_year
+		dataType: string
+		lineageTag: 317be789-8037-5653-b90c-6507fc301f05
+		summarizeBy: none
+		sourceColumn: burn_year
+
+		annotation SummarizationSetBy = User
+
+	column project_name
+		dataType: string
+		lineageTag: f82d9969-4b4f-57c7-a2bd-00fbfb0cbb61
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = User
+
+	partition Predictions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema="ml", Item="v_predictions"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"fold", Int64.Type}, {"actual", type number}, {"predicted", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
